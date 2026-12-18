@@ -98,11 +98,19 @@
             padding: 8px 18px 18px;
         }
 
+        .phone-row {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
         .phone-action {
             display: flex;
+            flex: 1;
             align-items: center;
             gap: 14px;
-            margin-top: 10px;
+            min-width: 0;
             padding: 18px 16px;
             color: #ffffff;
             text-decoration: none;
@@ -171,6 +179,52 @@
             opacity: 0.82;
         }
 
+        .copy-button {
+            display: flex;
+            flex: 0 0 72px;
+            width: 72px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 12px 8px;
+            color: var(--primary-deep);
+            background: var(--primary-soft);
+            border: 1px solid #d6e6ff;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .copy-button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .copy-button:active {
+            transform: scale(0.96);
+        }
+
+        .copy-button:focus-visible {
+            outline: 3px solid rgba(22, 119, 255, 0.35);
+            outline-offset: 3px;
+        }
+
+        .copy-button.copied {
+            color: var(--success);
+            background: #eaf9f2;
+            border-color: #c9efd9;
+        }
+
+        .copy-button:disabled {
+            cursor: default;
+            opacity: 0.45;
+        }
+
         .info-list {
             margin-top: 10px;
         }
@@ -227,6 +281,22 @@
             .phone-number {
                 font-size: 21px;
             }
+
+            .phone-action {
+                gap: 10px;
+                padding: 16px 12px;
+            }
+
+            .phone-icon {
+                flex-basis: 42px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .copy-button {
+                flex-basis: 64px;
+                width: 64px;
+            }
         }
     </style>
 </head>
@@ -239,18 +309,27 @@
             </div>
 
             <div class="details">
-                <a id="phoneLink" class="phone-action" href="#" aria-label="拨打客户手机号">
-                    <span class="phone-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                <div class="phone-row">
+                    <a id="phoneLink" class="phone-action" href="#" aria-label="拨打客户手机号">
+                        <span class="phone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </span>
+                        <span class="phone-copy">
+                            <span class="phone-label">客户联系电话</span>
+                            <strong id="phoneText" class="phone-number">未提供</strong>
+                            <span class="phone-hint">点击这里直接拨打</span>
+                        </span>
+                    </a>
+                    <button id="copyPhone" class="copy-button" type="button" aria-label="复制客户手机号">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                         </svg>
-                    </span>
-                    <span class="phone-copy">
-                        <span class="phone-label">客户联系电话</span>
-                        <strong id="phoneText" class="phone-number">未提供</strong>
-                        <span class="phone-hint">点击这里直接拨打</span>
-                    </span>
-                </a>
+                        <span id="copyPhoneText">复制</span>
+                    </button>
+                </div>
 
                 <div class="info-list">
                     <div class="info-row">
@@ -289,12 +368,76 @@
             document.getElementById("accountText").textContent = accountName;
 
             var phoneLink = document.getElementById("phoneLink");
+            var copyButton = document.getElementById("copyPhone");
+            var copyPhoneText = document.getElementById("copyPhoneText");
+            var copyTimer = null;
+
+            function showCopyResult(text, success) {
+                copyPhoneText.textContent = text;
+                copyButton.classList.toggle("copied", success);
+                window.clearTimeout(copyTimer);
+                copyTimer = window.setTimeout(function () {
+                    copyPhoneText.textContent = "复制";
+                    copyButton.classList.remove("copied");
+                }, 1600);
+            }
+
+            function legacyCopy(text) {
+                var textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.setAttribute("readonly", "");
+                textarea.style.position = "fixed";
+                textarea.style.top = "-1000px";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                textarea.setSelectionRange(0, text.length);
+
+                var copied = false;
+                try {
+                    copied = document.execCommand("copy");
+                } catch (error) {
+                    copied = false;
+                }
+                document.body.removeChild(textarea);
+                return copied;
+            }
+
+            function copyPhoneNumber() {
+                if (!phone) {
+                    showCopyResult("无号码", false);
+                    return;
+                }
+
+                if (navigator.clipboard
+                    && typeof navigator.clipboard.writeText === "function"
+                    && window.isSecureContext) {
+                    navigator.clipboard.writeText(phone).then(function () {
+                        showCopyResult("已复制", true);
+                    }, function () {
+                        var copied = legacyCopy(phone);
+                        showCopyResult(copied ? "已复制" : "复制失败", copied);
+                    });
+                    return;
+                }
+
+                var copied = legacyCopy(phone);
+                showCopyResult(copied ? "已复制" : "复制失败", copied);
+            }
+
+            copyButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                copyPhoneNumber();
+            });
+
             if (dialNumber) {
                 phoneLink.href = "tel:" + dialNumber;
                 phoneLink.setAttribute("aria-label", "拨打 " + phone);
             } else {
                 phoneLink.classList.add("disabled");
                 phoneLink.setAttribute("aria-disabled", "true");
+                copyButton.disabled = true;
                 phoneLink.addEventListener("click", function (event) {
                     event.preventDefault();
                 });
