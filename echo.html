@@ -340,6 +340,10 @@
                         <span class="info-label">接收账号</span>
                         <span id="accountText" class="info-value">未提供</span>
                     </div>
+                    <div class="info-row">
+                        <span class="info-label">接口推送结果</span>
+                        <span id="apiPushText" class="info-value">未推送</span>
+                    </div>
                 </div>
 
                 <p class="notice">请在安全环境下联系客户，并注意保护客户手机号等个人信息。</p>
@@ -360,12 +364,14 @@
             var phone = readParam("t2", "");
             var address = readParam("t3", "未提供");
             var accountName = readParam("t4", "未提供");
+            var apiPushResult = readParam("t5", "未推送");
             var dialNumber = phone.replace(/[^\d+]/g, "");
 
             document.getElementById("leadName").textContent = leadName;
             document.getElementById("phoneText").textContent = phone || "未提供";
             document.getElementById("addressText").textContent = address;
             document.getElementById("accountText").textContent = accountName;
+            document.getElementById("apiPushText").textContent = apiPushResult;
 
             var phoneLink = document.getElementById("phoneLink");
             var copyButton = document.getElementById("copyPhone");
